@@ -8,9 +8,11 @@ const shows = (() => {
         ? PERTUNJUKAN
         : PERTUNJUKAN.filter((p) => p.hari === filter);
 
+    // Peta filter -> teks pesan kosong yang lebih spesifik.
+    const namaHari = HARI_LIST.find((h) => h.id === filter)?.label ?? 'hari ini';
     container.innerHTML =
       hasil.length === 0
-        ? '<p class="pesan-kosong">Tidak ada pertunjukan pada hari ini.</p>'
+        ? `<p class="pesan-kosong">Tidak ada pertunjukan untuk ${namaHari}. Coba pilih hari lain.</p>`
         : hasil
             .map(
               ({ id, judul, hari, jam, lokasi, deskripsi, gambar }) => `
