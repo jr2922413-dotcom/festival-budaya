@@ -2,9 +2,9 @@
 
 Tugas 1 mata kuliah Pemrograman Web — Portal Informasi dan Pendaftaran Kegiatan Kampus dengan variasi **FESTIVAL BUDAYA**: peserta memilih pertunjukan yang ingin dihadiri, dan daftar pertunjukan dapat difilter berdasarkan hari.
 
-- **Nama:** Jesus
+- **Nama:** Jose Ricardo de Jesus
 - **NIM:** 220040022
-- **Kelas:** [KELAS]
+- **Kelas:** CA254
 - **URL GitHub Pages:** https://jr2922413-dotcom.github.io/festival-budaya/
 
 ---
