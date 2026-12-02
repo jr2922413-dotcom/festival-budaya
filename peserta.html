@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaman Peserta — Festival Budaya Nusantara</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true">⚓</span> Festival Budaya Nusantara
+    </a>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="daftar.html">Pendaftaran</a>
+      <span id="nav-auth"></span>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="judul-peserta">
+      <h1 id="judul-peserta">Halaman Peserta</h1>
+      <div class="info-sesi" id="info-sesi"></div>
+      <div id="data-peserta" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Festival Budaya Nusantara 2026 — Tugas 1 Pemrograman Web.</p>
+    <nav class="footer-nav" aria-label="Navigasi footer">
+      <a href="index.html">Beranda</a>
+      <a href="daftar.html">Pendaftaran</a>
+    </nav>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shows.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Halaman terproteksi: tanpa sesi / token kedaluwarsa -> login.
+      const sesi = auth.hamilSesi();
+      if (!sesi) {
+        window.location.href = 'login.html?pesan=login-dulu';
+        return;
+      }
+
+      ui.renderNav();
+
+      const tampilSesi = (s) =>
+        `Login sebagai <strong>${s.email}</strong> — token dummy aktif sampai ${new Date(s.kedaluwarsa).toLocaleTimeString('id-ID')}.`;
+      document.getElementById('info-sesi').innerHTML = tampilSesi(sesi);
+
+      // Data pendaftaran milik peserta yang login (dicocokkan via email).
+      const pendaftar = storage
+        .bacaPendaftar()
+        .filter((d) => d.email === sesi.email);
+
+      const wrap = document.getElementById('data-peserta');
+      if (pendaftar.length === 0) {
+        wrap.innerHTML = `
+          <p class="pesan-kosong">Anda belum terdaftar di festival ini.
+          Silakan isi <a href="daftar.html">formulir pendaftaran</a> dengan email <strong>${sesi.email}</strong>.</p>`;
+        return;
+      }
+
+      const map = new Map(PERTUNJUKAN.map((p) => [p.id, p.judul]));
+      const totalTiket = pendaftar.reduce((a, d) => a + d.tiket, 0);
+      wrap.innerHTML = `
+        <h2>Pendaftaran Anda (${pendaftar.length} entri, ${totalTiket} tiket)</h2>
+        <div class="tabel-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Nama</th><th scope="col">Pertunjukan</th><th scope="col">Tiket</th><th scope="col">Waktu Daftar</th></tr>
+            </thead>
+            <tbody>
+              ${pendaftar
+                .map(
+                  (d) => `
+                <tr>
+                  <td>${d.nama}</td>
+                  <td class="wrap-cell">${d.pertunjukan.map((id) => map.get(id) ?? id).join(', ')}</td>
+                  <td>${d.tiket}</td>
+                  <td>${new Date(d.waktuDaftar).toLocaleString('id-ID')}</td>
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>`;
+    });
+  </script>
+</body>
+</html>
