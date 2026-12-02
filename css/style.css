@@ -478,6 +478,23 @@ tbody tr:nth-child(even) { /* pseudo-class */
   font-size: 0.9rem;
 }
 
+/* ---------- Tombol kecil ---------- */
+.tombol-kecil {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--malam);
+  color: #fff;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.tombol-kecil:hover {
+  background: #43265e;
+}
+
 /* ---------- Peserta ---------- */
 .info-sesi {
   background: #efe9f7;
