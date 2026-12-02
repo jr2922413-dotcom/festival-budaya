@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Ilustrasi Gamelan">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2a3d"/>
+      <stop offset="1" stop-color="#2a655c"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#bg)"/>
+  <g fill="#e8b04b" stroke="#8a5a18" stroke-width="3">
+    <ellipse cx="120" cy="130" rx="70" ry="18"/>
+    <ellipse cx="120" cy="100" rx="70" ry="18" transform="rotate(-8 120 100)"/>
+    <ellipse cx="280" cy="130" rx="70" ry="18"/>
+    <ellipse cx="280" cy="100" rx="70" ry="18" transform="rotate(8 280 100)"/>
+  </g>
+  <g stroke="#c9a227" stroke-width="6" stroke-linecap="round">
+    <line x1="60" y1="170" x2="60" y2="230"/>
+    <line x1="180" y1="170" x2="180" y2="230"/>
+    <line x1="220" y1="170" x2="220" y2="230"/>
+    <line x1="340" y1="170" x2="340" y2="230"/>
+  </g>
+  <line x1="50" y1="170" x2="190" y2="170" stroke="#8a5a18" stroke-width="8"/>
+  <line x1="210" y1="170" x2="350" y2="170" stroke="#8a5a18" stroke-width="8"/>
+  <text x="200" y="250" text-anchor="middle" fill="#f5e6c8" font-size="16" font-family="serif">Gamelan Sekar Sekar</text>
+</svg>

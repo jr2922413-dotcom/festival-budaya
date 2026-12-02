@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Festival Budaya Nusantara</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true">⚓</span> Festival Budaya Nusantara
+    </a>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="index.html" aria-current="page">Beranda</a>
+      <a href="daftar.html">Pendaftaran</a>
+      <span id="nav-auth"></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Festival Budaya Nusantara 2026</h1>
+      <p class="tagline">Merayakan Keberagaman Budaya Indonesia</p>
+      <p>Tiga hari penuh seni — tari, musik tradisional, teater, wayang, dan angklung — di Lapangan Utama Kampus.</p>
+    </section>
+
+    <section class="info-acara" aria-labelledby="judul-info">
+      <h2 id="judul-info">Informasi Kegiatan</h2>
+      <div class="info-grid">
+        <article class="info-kartu">
+          <h3>Tanggal</h3>
+          <p>13–15 Februari 2026 (Jumat s.d. Minggu)</p>
+        </article>
+        <article class="info-kartu">
+          <h3>Lokasi</h3>
+          <p>Lapangan Utama Kampus, Jl. Pendidikan No. 1</p>
+        </article>
+        <article class="info-kartu">
+          <h3>Penyelenggara</h3>
+          <p>BEM Kampus — Divisi Seni dan Budaya</p>
+        </article>
+        <article class="info-kartu">
+          <h3>Pendaftaran</h3>
+          <p>Gratis untuk mahasiswa. Umum Rp10.000/tiket. Daftar lewat menu <a href="daftar.html">Pendaftaran</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="multimedia" aria-labelledby="judul-media">
+      <h2 id="judul-media">Cuplikan Suasana</h2>
+      <figure>
+        <img src="assets/gamelan.svg" alt="Ilustrasi ansambel gamelan dengan bilah kuning bernada" width="400" />
+        <figcaption>Suasana pembukaan festival dengan gamelan.</figcaption>
+      </figure>
+      <figure>
+        <figcaption>
+          <audio controls src="assets/cuplikan-gamelan.wav">
+            Browser Anda tidak mendukung elemen audio. Silakan gunakan browser modern.
+          </audio>
+          <p>Cuplikan suara gamelan (dibuat sendiri, tanpa hak cipta pihak ketiga).</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="daftar-pertunjukan" aria-labelledby="judul-show">
+      <h2 id="judul-show">Daftar Pertunjukan</h2>
+      <aside class="filter-info">
+        <p>Gunakan tombol di bawah untuk menyaring pertunjukan berdasarkan hari.</p>
+      </aside>
+      <div class="filter-bar" role="group" aria-label="Filter hari pertunjukan">
+        <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-filter="hari-1" aria-pressed="false">Hari 1 — Jumat</button>
+        <button type="button" data-filter="hari-2" aria-pressed="false">Hari 2 — Sabtu</button>
+        <button type="button" data-filter="hari-3" aria-pressed="false">Hari 3 — Minggu</button>
+      </div>
+      <div id="grid-pertunjukan" class="grid-pertunjukan" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Festival Budaya Nusantara 2026 — Tugas 1 Pemrograman Web.</p>
+    <nav class="footer-nav" aria-label="Navigasi footer">
+      <a href="index.html">Beranda</a>
+      <a href="daftar.html">Pendaftaran</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shows.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ui.renderNav();
+      const grid = document.getElementById('grid-pertunjukan');
+      shows.render(grid, 'semua');
+      shows.pasangFilter(grid, document.querySelector('.filter-bar'));
+    });
+  </script>
+</body>
+</html>
