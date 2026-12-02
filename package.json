@@ -1,0 +1,8 @@
+{
+  "name": "festival-budaya",
+  "version": "1.0.0",
+  "description": "Portal Informasi dan Pendaftaran Kegiatan Kampus - Festival Budaya Nusantara (Tugas 1 Pemrograman Web)",
+  "scripts": {
+    "serve": "npx serve ."
+  }
+}
